@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>Realistic Terminal Heart ❤️</title>
+    <style>
+        body {
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        #heart-terminal {
+            white-space: pre;
+            /* الخط العريض والمنظم بتاع الترمينال */
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 20px; /* كبرت الكلمة شوية زي ما طلبت */
+            font-weight: 900;
+            color: #ff0000;
+            text-shadow: 0 0 12px #ff0000;
+            line-height: 1.0;
+            letter-spacing: 1px;
+        }
+        @media (max-width: 600px) {
+            #heart-terminal { font-size: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="heart-terminal"></div>
+
+    <script>
+        const container = document.getElementById('heart-terminal');
+        const phrase = "I LOVE YOU  "; // الكلمة مع مسافات عشان التنسيق
+        let fullContent = "";
+        
+        // ده العداد اللي هيخلي الكلمة متصلة عبر الأسطر (مش بيبدأ من الصفر كل سطر)
+        let globalCharIndex = 0;
+
+        for (let y = 1.3; y >= -1.1; y -= 0.1) {
+            let row = "";
+            for (let x = -1.2; x <= 1.2; x += 0.05) {
+                if (Math.pow(x * x + y * y - 1, 3) - x * x * Math.pow(y, 3) <= 0.0) {
+                    // هنا السر: الـ index مش بيتصفر، بيفضل يكمل سحب من الجملة
+                    row += phrase[globalCharIndex % phrase.length];
+                    globalCharIndex++;
+                } else {
+                    row += " ";
+                }
+            }
+            fullContent += row + "\n";
+        }
+
+        // تأثير الكتابة (سرعة أهدأ)
+        let i = 0;
+        function type() {
+            if (i < fullContent.length) {
+                container.textContent += fullContent[i];
+                i++;
+                // السرعة هنا 15 مللي ثانية (أبطأ من المرة اللي فاتت عشان تلحق تشوفها)
+                setTimeout(type, 15); 
+            }
+        }
+
+        window.onload = type;
+    </script>
+</body>
+</html>
